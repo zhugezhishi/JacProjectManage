@@ -1,0 +1,136 @@
+<!-- pages/detail/detail.ttml -->
+<view class="detail-container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-left" bindtap="goBack">
+      <text class="icon back-icon">‹</text>
+      <text class="navbar-title">项目详情</text>
+    </view>
+    <view class="navbar-right">
+      <button class="share-btn" open-type="share">
+        <text class="icon">↗</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <scroll-view wx:else scroll-y class="detail-scroll">
+    <!-- 项目标题区域 -->
+    <view class="project-header">
+      <text class="project-name">{{projectDetail.basicInfo[0].value}}</text>
+      <view class="project-meta">
+        <view class="meta-item">
+          <text class="meta-label">项目归属</text>
+          <text class="meta-value">{{projectDetail.basicInfo[2].value}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-label">产品线</text>
+          <text class="meta-value">{{projectDetail.basicInfo[1].value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息卡片 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">基本信息</text>
+      </view>
+      <view class="info-grid">
+        <view 
+          class="info-item" 
+          wx:for="{{projectDetail.basicInfo}}" 
+          wx:key="label"
+          wx:if="{{index > 0 && index < 10}}"
+        >
+          <text class="info-label">{{item.label}}</text>
+          <text class="info-value" data-text="{{item.value}}" bindtap="copyInfo">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 进度信息卡片 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">进度信息</text>
+      </view>
+      <view class="info-grid">
+        <view class="info-item" wx:for="{{projectDetail.progressInfo}}" wx:key="label">
+          <text class="info-label">{{item.label}}</text>
+          <text class="info-value" data-text="{{item.value}}" bindtap="copyInfo">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系信息卡片 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">联系信息</text>
+      </view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">项目负责人</text>
+          <text class="info-value">{{projectDetail.contactInfo[0].value}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">联系电话</text>
+          <view class="info-value-with-action">
+            <text>{{projectDetail.contactInfo[1].value}}</text>
+            <view 
+              class="action-btn call-btn" 
+              data-phone="{{projectDetail.contactInfo[1].value}}"
+              bindtap="makeCall"
+              wx:if="{{projectDetail.contactInfo[1].value !== '-'}}"
+            >
+              <text class="icon">📞</text>
+            </view>
+          </view>
+        </view>
+        <view class="info-item">
+          <text class="info-label">邮箱</text>
+          <view class="info-value-with-action">
+            <text>{{projectDetail.contactInfo[2].value}}</text>
+            <view 
+              class="action-btn email-btn" 
+              data-email="{{projectDetail.contactInfo[2].value}}"
+              bindtap="sendEmail"
+              wx:if="{{projectDetail.contactInfo[2].value !== '-'}}"
+            >
+              <text class="icon">✉️</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 其他信息卡片 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">其他信息</text>
+      </view>
+      <view class="info-grid">
+        <view class="info-item" wx:for="{{projectDetail.otherInfo}}" wx:key="label">
+          <text class="info-label">{{item.label}}</text>
+          <text class="info-value" data-text="{{item.value}}" bindtap="copyInfo">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn primary-btn" open-type="share">
+        <text class="btn-icon">↗</text>
+        <text>分享项目</text>
+      </button>
+      <button class="btn secondary-btn" bindtap="goBack">
+        <text class="btn-icon">←</text>
+        <text>返回列表</text>
+      </button>
+    </view>
+  </scroll-view>
+</view>

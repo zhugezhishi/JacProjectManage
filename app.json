@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/detailList/detailList",
+    "pages/detailSingle/detailSingle"
+  ],
+  "window": {
+    "navigationBarTitleText": "江淮汽车项目管理",
+    "navigationBarBackgroundColor": "#2563EB",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8FAFC",
+    "backgroundColorTop": "#2563EB",
+    "backgroundColorBottom": "#F8FAFC"
+  },
+  "tabBar": {
+    "color": "#64748B",
+    "selectedColor": "#2563EB",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "总览",
+        "iconPath": "images/overview.png",
+        "selectedIconPath": "images/overview_active.png"
+      },
+      {
+        "pagePath": "pages/index/index?tab=project",
+        "text": "项目",
+        "iconPath": "images/project.png",
+        "selectedIconPath": "images/project_active.png"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 10000,
+    "downloadFile": 10000
+  }
+}

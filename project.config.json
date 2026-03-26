@@ -1,0 +1,22 @@
+
+{
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "bigPackageSizeSupport": true,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true
+  },
+  "appid": "cli_a917ef5096b9dbcb", 
+  "projectname": "江淮汽车项目管理",
+  "condition": {
+      },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "simulatorType": "wechat",
+  "simulatorPluginLibVersion": {},
+  "appidReplace": true
+}

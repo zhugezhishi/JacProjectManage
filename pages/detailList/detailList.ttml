@@ -1,0 +1,56 @@
+<!-- pages/detail/index.ttml -->
+<view class="container">
+  
+  <!-- 详情表格 -->
+  <view class="table-container">
+    <view class="table-title">项目详情列表</view>
+    <view class="table-hint">← 左右滑动查看完整表格 →</view>
+    
+    <!-- 表格滚动区域 -->
+    <scroll-view 
+      class="table-scroll" 
+      scroll-x="true"
+      scroll-y="false"
+    >
+      <view class="table-content">
+        <!-- 表格头部 -->
+        <view class="table-header">
+          <view class="header-cell">设计号</view>
+          <view class="header-cell">产品线</view>
+          <view class="header-cell">产品名称</view>
+          <view class="header-cell">项目类型</view>
+          <view class="header-cell">立项时间</view>
+          <view class="header-cell">项目状态</view>
+          <view class="header-cell">开发周期(天)</view>
+        </view>
+        
+        <!-- 表格数据行 -->
+        <block tt:for="{{projectDetails}}" tt:key="index">
+          <view class="table-row">
+            <view class="table-cell">{{item.designNo}}</view>
+            <view class="table-cell">{{item.productLine}}</view>
+            <view class="table-cell">{{item.productName}}</view>
+            <view class="table-cell">{{item.projectType}}</view>
+            <view class="table-cell">{{item.approvalTime}}</view>
+            <view class="table-cell">
+              <view class="status-badge status-{{item.status}}">{{item.statusText}}</view>
+            </view>
+            <view class="table-cell">{{item.devCycle}}</view>
+          </view>
+        </block>
+        
+        <!-- 空状态 -->
+        <view class="empty-state" tt:if="{{projectDetails.length === 0}}">
+          <view class="empty-icon">📊</view>
+          <view class="empty-text">暂无项目数据</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 底部信息 -->
+  <view class="footer">
+    <view class="update-time">更新时间：{{updateTime}}</view>
+    <view class="data-source">数据来源：项目管理系统</view>
+  </view>
+</view>

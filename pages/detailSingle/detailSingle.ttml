@@ -1,0 +1,189 @@
+<!-- pages/detail/index.ttml -->
+<view class="container">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">←</text>
+      <text>返回</text>
+    </view>
+    <view class="title">产品项目详细信息</view>
+    <view class="subtitle">产品设计号：{{productData.designNo}}</view>
+  </view>
+  
+  <!-- 竖向可滑动的内容区域 -->
+  <scroll-view 
+    class="content-scroll" 
+    scroll-y="true"
+    scroll-with-animation="{{true}}"
+  >
+    <!-- 产品基本信息卡片 -->
+    <view class="info-card">
+      <view class="card-title">基本信息</view>
+      <view class="info-grid">
+        <view class="info-item">
+          <view class="info-label">产品设计号</view>
+          <view class="info-value">{{productData.designNo}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">是否12...（计划）</view>
+          <view class="info-value">{{productData.is12Plan || '未设置'}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">产品线</view>
+          <view class="info-value">{{productData.productLine}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">产品名称</view>
+          <view class="info-value">{{productData.productName}}</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 项目状态卡片 -->
+    <view class="info-card">
+      <view class="card-title">项目状态</view>
+      <view class="info-grid">
+        <view class="info-item">
+          <view class="info-label">项目状态</view>
+          <view class="info-value status-{{productData.projectStatus}}">
+            {{productData.projectStatus}}
+          </view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">项目类型</view>
+          <view class="info-value">{{productData.projectType}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">项目开始日期</view>
+          <view class="info-value">{{productData.startDate}}</view>
+        </view>
+        <view class="info-item">
+          <view class="info-label">是否通过</view>
+          <view class="info-value is-pass-{{productData.isPass}}">
+            {{productData.isPass ? '是' : '否'}}
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 项目时间节点卡片 -->
+    <view class="info-card">
+      <view class="card-title">项目时间节点</view>
+      <view class="timeline">
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-title">CDCP/G...</view>
+            <view class="timeline-date">{{productData.cdcpDate}}</view>
+          </view>
+        </view>
+        
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-title">TR5(G10/小批)</view>
+            <view class="timeline-date">{{productData.tr5Date}}</view>
+          </view>
+        </view>
+        
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-title">力争时间</view>
+            <view class="timeline-date">{{productData.striveDate || '未设置'}}</view>
+          </view>
+        </view>
+        
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-title">TR6(G12/量产)</view>
+            <view class="timeline-date">{{productData.tr6Date}}</view>
+          </view>
+        </view>
+        
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-title">实际小批时间</view>
+            <view class="timeline-date">{{productData.actualSmallBatchDate}}</view>
+          </view>
+        </view>
+        
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-title">实际量产时间</view>
+            <view class="timeline-date">{{productData.actualMassProductionDate}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 项目进度卡片 -->
+    <view class="info-card">
+      <view class="card-title">项目进度概览</view>
+      <view class="progress-container">
+        <view class="progress-item">
+          <view class="progress-label">整体进度</view>
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{productData.overallProgress}}%;"></view>
+          </view>
+          <view class="progress-value">{{productData.overallProgress}}%</view>
+        </view>
+        
+        <view class="progress-item">
+          <view class="progress-label">设计阶段</view>
+          <view class="progress-bar">
+            <view class="progress-fill design" style="width: {{productData.designProgress}}%;"></view>
+          </view>
+          <view class="progress-value">{{productData.designProgress}}%</view>
+        </view>
+        
+        <view class="progress-item">
+          <view class="progress-label">试产阶段</view>
+          <view class="progress-bar">
+            <view class="progress-fill trial" style="width: {{productData.trialProgress}}%;"></view>
+          </view>
+          <view class="progress-value">{{productData.trialProgress}}%</view>
+        </view>
+        
+        <view class="progress-item">
+          <view class="progress-label">量产阶段</view>
+          <view class="progress-bar">
+            <view class="progress-fill mass" style="width: {{productData.massProgress}}%;"></view>
+          </view>
+          <view class="progress-value">{{productData.massProgress}}%</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 项目相关人员 -->
+    <view class="info-card">
+      <view class="card-title">项目相关人员</view>
+      <view class="team-grid">
+        <view class="team-item">
+          <view class="team-role">项目经理</view>
+          <view class="team-name">{{productData.projectManager || '待分配'}}</view>
+        </view>
+        <view class="team-item">
+          <view class="team-role">产品经理</view>
+          <view class="team-name">{{productData.productManager || '待分配'}}</view>
+        </view>
+        <view class="team-item">
+          <view class="team-role">设计负责人</view>
+          <view class="team-name">{{productData.designLead || '待分配'}}</view>
+        </view>
+        <view class="team-item">
+          <view class="team-role">生产负责人</view>
+          <view class="team-name">{{productData.productionLead || '待分配'}}</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 备注信息 -->
+    <view class="info-card" tt:if="{{productData.remarks}}">
+      <view class="card-title">备注信息</view>
+      <view class="remarks-content">{{productData.remarks}}</view>
+    </view>
+  </scroll-view>
+</view>
