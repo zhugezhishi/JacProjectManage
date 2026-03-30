@@ -8,7 +8,7 @@
 //     // 多维表格配置
 //     baseConfig: {
 //       appToken: "Q2zjbqKYsaHqOGskudycQXuwnTf", // 内置的多维表格token
-//       tableId: "tblsGLoq9tGUQeto" // 默认表格ID
+//       tableId: "tblsGLoq9tGUQeto" // 
 //     },
 //     accessToken: "",
 //     tokenExpireTime: 0
